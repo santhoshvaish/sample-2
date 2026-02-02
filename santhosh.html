@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ID Card</title>
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      color: white;
+      overflow: hidden;
+      background: linear-gradient(270deg, #2193b0, #6dd5ed, #ff9800, #e65100);
+      background-size: 800% 800%;
+      animation: moveGradient 15s ease infinite;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-image: linear-gradient(45deg, rgba(255,255,255,0.1) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.1) 75%, transparent 75%, transparent);
+      background-size: 50px 50px;
+      animation: movePattern 10s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes moveGradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes movePattern {
+      from { background-position: 0 0; }
+      to { background-position: 100px 100px; }
+    }
+
+    div {
+      position: relative;
+      z-index: 1;
+    }
+
+    fieldset {
+      border: 2px solid white;
+      width: 320px;
+      padding: 20px;
+      text-align: center;
+      border-radius: 10px;
+      background: rgba(0,0,0,0.4);
+      box-shadow: 0 0 20px rgba(255,255,255,0.5);
+      animation: zoomIn 1.5s ease-in-out;
+    }
+
+    h1 {
+      animation: glowText 2s infinite alternate;
+    }
+
+    button {
+      margin: 10px;
+      padding: 10px 20px;
+      border: none;
+      background: #ff9800;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: transform 0.3s, background 0.3s, box-shadow 0.3s;
+    }
+    button:hover {
+      transform: scale(1.2) rotate(3deg);
+      background: #e65100;
+      box-shadow: 0 0 15px #ff9800;
+    }
+
+    /* Styled ID card output */
+    #output {
+      margin-top: 20px;
+      background: #fff;
+      color: #333;
+      border-radius: 10px;
+      padding: 15px;
+      width: 250px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+      text-align: left;
+      font-weight: bold;
+      display: none; /* hidden until submit */
+    }
+    #output.show {
+      display: block;
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes zoomIn {
+      from {opacity: 0; transform: scale(0.7);}
+      to {opacity: 1; transform: scale(1);}
+    }
+    @keyframes glowText {
+      from {text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff;}
+      to {text-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff;}
+    }
+
+    .trail {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: fadeTrail 1s forwards;
+    }
+    @keyframes fadeTrail {
+      from {opacity: 1; transform: scale(1);}
+      to {opacity: 0; transform: scale(0.3);}
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <fieldset>
+      <h1>INFORMATION TECHNOLOGY</h1>
+      Name: <input type="text" id="name"><br><br>
+      Gmail: <input type="email" id="dep"><br><br>
+      <button onclick="display()">Submit</button>
+      <button onclick="resetForm()">Reset</button>
+      <div id="output"></div>
+    </fieldset>
+  </div>
+
+  <script>
+    function display(){
+      var name = document.getElementById("name").value;
+      var dep = document.getElementById("dep").value;
+      var output = document.getElementById("output");
+
+      // Show inside styled card
+      output.innerHTML = `
+        <h2>ID Card</h2>
+        <p>👤 Name: ${name}</p>
+        <p>📧 Gmail: ${dep}</p>
+      `;
+      output.classList.add("show");
+    }
+
+    function resetForm(){
+      document.getElementById("name").value = "";
+      document.getElementById("dep").value = "";
+      var output = document.getElementById("output");
+      output.innerHTML = "";
+      output.classList.remove("show");
+    }
+
+    // Rainbow cursor trail
+    const colors = ["#ff0000","#ff7f00","#ffff00","#00ff00","#0000ff","#4b0082","#8f00ff"];
+    let colorIndex = 0;
+    document.addEventListener("mousemove", function(e){
+      let trail = document.createElement("div");
+      trail.className = "trail";
+      trail.style.left = (e.pageX - 6) + "px";
+      trail.style.top = (e.pageY - 6) + "px";
+      trail.style.background = colors[colorIndex];
+      colorIndex = (colorIndex + 1) % colors.length;
+      document.body.appendChild(trail);
+      setTimeout(() => {
+        trail.remove();
+      }, 1000);
+    });
+  </script>
+</body>
+</html>
